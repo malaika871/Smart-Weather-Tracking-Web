@@ -25,7 +25,7 @@ const AQIWidget = ({ aqi }) => {
     >
       <h3 className={`text-xl font-bold mb-4 ${darkMode ? 'text-white' : 'text-gray-800'}`}>
         Air Quality Index
-      </h3>
+        </h3>
       
       <div className="text-center mb-4">
         <div className="text-5xl font-bold">{aqi.aqi}</div>

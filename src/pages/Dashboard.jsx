@@ -122,13 +122,12 @@ const Dashboard = () => {
                                     <label className="block text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">
                                         🌍 City Name *
                                     </label>
-                                    <input
-                                        type="text"
-                                        placeholder="e.g., Islamabad, London, New York, Tokyo"
-                                        value={searchCity}
-                                        onChange={(e) => setSearchCity(e.target.value)}
-                                        className="w-full px-4 py-3 rounded-xl bg-white/50 dark:bg-gray-800/50 border border-gray-300 dark:border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 text-lg"
-                                        required
+                                <input
+                                    type="text"
+                                    placeholder="e.g., Islamabad, London, New York, Tokyo"
+                                    value={searchCity}
+                                    onChange={(e) => setSearchCity(e.target.value)}
+                                     className={`w-full px-4 py-3 rounded-xl ${darkMode ? 'bg-gray-800/50 text-white placeholder-gray-400' : 'bg-white/50 text-gray-800 placeholder-gray-500'} border border-gray-300 dark:border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 text-lg`}
                                     />
                                 </div>
 
@@ -173,23 +172,30 @@ const Dashboard = () => {
                         </form>
 
                         {/* Popular Cities */}
-                        <div className="mt-6">
-                            <p className="text-sm font-medium text-gray-600 dark:text-gray-400 mb-3">
-                                🌟 Popular Cities:
-                            </p>
-                            <div className="flex flex-wrap gap-2">
-                                {popularCities.map((city, index) => (
-                                    <motion.button
-                                        key={index}
-                                        whileHover={{ scale: 1.05 }}
-                                        whileTap={{ scale: 0.95 }}
-                                        onClick={() => handlePopularCityClick(city.name, city.country)}
-                                        className="px-3 py-1.5 rounded-full bg-white/30 hover:bg-white/50 dark:bg-gray-800/30 dark:hover:bg-gray-800/50 transition-all text-sm"
-                                    >
-                                        {city.flag} {city.name}
-                                    </motion.button>
-                                ))}
-                            </div>
+                        {/* Popular Cities */}
+<div className="mt-6">
+    <p className={`text-sm font-medium mb-3 ${
+        darkMode ? 'text-gray-300' : 'text-gray-600'
+    }`}>
+        🌟 Popular Cities:
+    </p>
+    <div className="flex flex-wrap gap-2">
+        {popularCities.map((city, index) => (
+            <motion.button
+                key={index}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={() => handlePopularCityClick(city.name, city.country)}
+                className={`px-3 py-1.5 rounded-full transition-all text-sm ${
+                    darkMode 
+                        ? 'bg-gray-700/50 hover:bg-gray-600/50 text-white' 
+                        : 'bg-gray-200/50 hover:bg-gray-300/50 text-gray-800'
+                }`}
+            >
+                {city.flag} {city.name}
+            </motion.button>
+        ))}
+    </div>
                         </div>
                     </motion.div>
 

@@ -19,19 +19,25 @@ const CurrentWeather = ({ data }) => {
       }`}
     >
       <div className="text-center mb-6">
-        <h2 className="text-3xl font-bold gradient-text">{location.city}, {location.country}</h2>
-      </div>
+        <h2 className={`text-3xl font-bold ${darkMode ? 'text-white' : 'text-gray-800'}`}>
+            {location.city}, {location.country}
+        </h2>      
+    </div>
 
       <div className="flex flex-col md:flex-row items-center justify-between">
         <div className="text-center">
-          <img src={weatherIcon} alt={current.weather.description} className="w-32 h-32 mx-auto" />
+          <img 
+  src={weatherIcon} 
+  alt={current.weather.description} 
+  className="w-32 h-32 mx-auto"
+  style={{ filter: 'brightness(1.2) saturate(1.3) drop-shadow(0 0 8px orange)' }}
+/>
           <p className="text-gray-600 dark:text-gray-300 capitalize mt-2">{current.weather.description}</p>
         </div>
 
         <div className="text-center">
           <div className={`text-7xl font-bold ${darkMode ? 'text-white' : 'text-gray-800'}`}>
-            {Math.round(current.temp)}°C
-          </div>
+            {Math.round(current.temp)}°C </div>
           <p className="text-gray-500 dark:text-gray-400 mt-2">Feels like {Math.round(current.feels_like)}°C</p>
         </div>
 
